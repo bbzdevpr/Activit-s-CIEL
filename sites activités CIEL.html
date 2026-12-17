@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boîte à Outils Numérique — Ressources Élèves</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 12px 20px -5px rgba(0, 0, 0, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 12px 20px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.25s, color 0.25s;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0ea5e9 100%);
+      color: white;
+      padding: 2.5rem 1.5rem 3.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: -1.8rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.6rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.6;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .icon {
+      font-size: 2rem;
+      background: var(--bg);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-blocs { background: #dbeafe; color: #1e40af; }
+    .badge-code { background: #dcfce7; color: #166534; }
+    .badge-cyber { background: #fae8ff; color: #86198f; }
+    .badge-outils { background: #ffedd5; color: #9a3412; }
+
+    [data-theme="dark"] .badge-blocs { background: #1e3a8a; color: #bfdbfe; }
+    [data-theme="dark"] .badge-code { background: #14532d; color: #bbf7d0; }
+    [data-theme="dark"] .badge-cyber { background: #701a75; color: #f5d0fe; }
+    [data-theme="dark"] .badge-outils { background: #7c2d12; color: #fed7aa; }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-open {
+      flex: 1;
+      text-align: center;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+
+    .btn-open:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-copy {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">🌙 Mode sombre</button>
+    <h1>🚀 Espace Numérique & Programmation</h1>
+    <p>Sélection de plateformes pour apprendre à coder, relever des défis cybersécurité et explorer le matériel informatique.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Rechercher un site, un langage (Python, blocs, cyber, PC...)" />
+      </div>
+      <div class="filters" id="filterContainer">
+        <button class="filter-btn active" data-filter="all">Tout afficher (11)</button>
+        <button class="filter-btn" data-filter="blocs">🧩 Programmation par blocs</button>
+        <button class="filter-btn" data-filter="code">🐍 Python & Code</button>
+        <button class="filter-btn" data-filter="cyber">🛡️ Cybersécurité & Défis</button>
+        <button class="filter-btn" data-filter="outils">💻 Compétences & Matériel</button>
+      </div>
+    </section>
+
+    <section class="grid" id="cardsGrid"></section>
+    <div class="empty-state" id="emptyState">Aucune ressource ne correspond à ta recherche.</div>
+  </main>
+
+  <script>
+    const resources = [
+      {
+        title: "Blockly Games",
+        url: "https://blockly.games/",
+        category: "blocs",
+        badge: "Blocs",
+        icon: "🧩",
+        description: "Apprends les bases de la logique et de la programmation à travers une série de mini-jeux progressifs."
+      },
+      {
+        title: "Compute It",
+        url: "https://compute-it.toxicode.fr/",
+        category: "blocs",
+        badge: "Logique",
+        icon: "🧠",
+        description: "Mets-toi dans la peau de l'ordinateur et exécute toi-même les instructions d'un programme étape par étape."
+      },
+      {
+        title: "CodBlocs",
+        url: "https://numerique53.ac-nantes.fr/codblocs/v4-1-0/index.html",
+        category: "blocs",
+        badge: "Blocs",
+        icon: "🧱",
+        description: "Environnement de programmation par blocs en ligne développé par l'académie de Nantes."
+      },
+      {
+        title: "Citizen Code",
+        url: "https://www.citizencode.net/",
+        category: "blocs",
+        badge: "Blocs & Python",
+        icon: "🏙️",
+        description: "Construis ta ville et relève des défis de programmation pour devenir un citoyen numérique."
+      },
+      {
+        title: "Py-rates",
+        url: "https://py-rates.fr/",
+        category: "code",
+        badge: "Python",
+        icon: "🏴‍☠️",
+        description: "Découvre le langage Python en guidant un pirate à travers des niveaux et des défis ludiques."
+      },
+      {
+        title: "Futurecoder",
+        url: "https://fr.futurecoder.io/course/",
+        category: "code",
+        badge: "Python",
+        icon: "🐍",
+        description: "Cours interactif complet et guidé pour apprendre à programmer en Python pas à pas depuis zéro."
+      },
+      {
+        title: "Coddy",
+        url: "https://coddy.tech/",
+        category: "code",
+        badge: "Code",
+        icon: "⚡",
+        description: "Entraîne-toi au code au quotidien grâce à de courts exercices interactifs dans plusieurs langages."
+      },
+      {
+        title: "Challenges Cybersécurité",
+        url: "https://cybersecurite.forge.apps.education.fr/cyber/3.Challenges/presentation/",
+        category: "cyber",
+        badge: "Cybersécurité",
+        icon: "🔐",
+        description: "Teste tes réflexes et résous des énigmes pratiques pour maîtriser les bases de la sécurité informatique."
+      },
+      {
+        title: "Challenges Kids",
+        url: "https://www.challenges-kids.fr/index.php",
+        category: "cyber",
+        badge: "Défis",
+        icon: "🛡️",
+        description: "Défis ludiques et éducatifs autour du numérique, de la logique et de la protection en ligne."
+      },
+      {
+        title: "PIX",
+        url: "https://pix.fr/",
+        category: "outils",
+        badge: "Certification",
+        icon: "🎓",
+        description: "Évalue, développe et certifie tes compétences numériques tout au long de ta scolarité."
+      },
+      {
+        title: "BuildCores",
+        url: "https://fr.buildcores.com/",
+        category: "outils",
+        badge: "Matériel PC",
+        icon: "🖥️",
+        description: "Simulateur 3D interactif pour assembler et configurer ton propre PC pièce par pièce."
+      }
+    ];
+
+    const grid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const emptyState = document.getElementById("emptyState");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    function renderCards() {
+      const filtered = resources.filter(item => {
+        const matchesFilter = currentFilter === "all" || item.category === currentFilter;
+        const matchesSearch =
+          item.title.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery) ||
+          item.badge.toLowerCase().includes(searchQuery);
+        return matchesFilter && matchesSearch;
+      });
+
+      grid.innerHTML = "";
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="icon">${item.icon}</div>
+              <span class="badge badge-${item.category}">${item.badge}</span>
+            </div>
+            <h2>${item.title}</h2>
+            <p>${item.description}</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-open" href="${item.url}" target="_blank" rel="noopener noreferrer">Ouvrir le site ↗</a>
+            <button class="btn-copy" data-url="${item.url}" title="Copier le lien">📋</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll(".btn-copy").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard.writeText(btn.dataset.url);
+          const original = btn.textContent;
+          btn.textContent = "✅";
+          setTimeout(() => (btn.textContent = original), 1200);
+        });
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderCards();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙 Mode sombre" : "☀️ Mode clair";
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
